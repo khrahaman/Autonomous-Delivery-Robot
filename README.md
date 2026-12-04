@@ -65,7 +65,7 @@ Besides lane detection, I worked with the team on the rest of the system:
 │   ├── LaneDetectionModule.py   # getLaneCurve(): full 5-step pipeline + demo
 │   ├── utlis.py                 # thresholding, warping, histogram, image stacking
 │   ├── ColorPickerScript.py     # HSV range picker for tuning thresholds
-│   └── *.mp4                    # sample road videos
+│   └── 1.mp4                    # sample road video used by both scripts
 ├── robot/                 # Code that runs on the Raspberry Pi
 │   ├── main.py                  # main loop: joystick driving + data recording
 │   ├── motor.py                 # BTS7960 dual motor driver control (PWM)
@@ -75,22 +75,37 @@ Besides lane detection, I worked with the team on the rest of the system:
 │   ├── gps.py                   # reads GNSS fix (AT+CGNSINF over serial)
 │   ├── gps_controller.py        # checks arrival at a target coordinate
 │   ├── startup_countdown.py     # small startup-delay helper
-│   └── collected_data/          # recorded driving dataset (images + log CSV)
+│   └── collected_data/log_6.csv # steering log of a recorded driving session
 ├── behavioral_cloning/    # Steering CNN (NVIDIA-style), trained on simulator & real data
 │   ├── TrainingSimulation.py    # balance → augment → train → model.h5
 │   ├── TestSimulation.py        # drives the Udacity simulator via socket.io
-│   ├── RunMain.py               # runs the model on camera/video frames
+│   ├── RunMain.py               # runs the model on frames from testroad.mp4
 │   ├── Utilis.py                # data loading, augmentation, preprocessing, model
 │   ├── base_code/, altered code/  # earlier/alternate versions of the scripts
-│   ├── models/                  # trained models (1st track, 2nd track)
-│   └── myData/                  # driving dataset
+│   ├── model.h5, models/        # trained models (latest, 1st track, 2nd track)
+│   ├── testroad.mp4             # sample road video for RunMain.py
+│   └── myData/driving_log.csv   # steering log of the training data
 ├── object_detection/      # SSD MobileNet V3 (COCO) obstacle detection
 │   ├── main.py                  # detection with non-max suppression
-│   └── detect_simple.py         # simpler version without NMS
-├── simulator/             # Udacity self-driving car simulator (Windows build) + recorded data
+│   ├── detect_simple.py         # simpler version without NMS
+│   └── frozen_inference_graph.pb, *.pbtxt, coco.names  # pre-trained model + labels
 └── docs/
     └── Autonomous_Delivery_Robot.pdf   # the thesis
 ```
+
+### Not included in this repository
+
+To keep the repository small, these large files are not published. They are
+listed in `.gitignore`, so they can stay in a local copy of the project.
+
+| File(s) | Size | What it is |
+|---|---|---|
+| `simulator/` | ~330 MB | [Udacity self-driving car simulator](https://github.com/udacity/self-driving-car-sim) (Windows build) and ~6,000 frames recorded in it. Download the simulator from Udacity to run `TestSimulation.py`. |
+| `lane_detection/2.mp4`, `lane_detection/vid.mp4` | 238 MB, 4 MB | Extra road videos used while developing lane detection. `1.mp4` is enough to run the demo. |
+| `behavioral_cloning/2.mp4` | 4.5 MB | Extra road video. |
+| `behavioral_cloning/myData/IMG/`, `robot/collected_data/dataset/`, `Data.rar` | ~30 MB | Raw camera frames collected on the rover for training. Only the steering logs (`.csv`) are kept. New data can be recorded with `robot/main.py` and `robot/data.py`. |
+
+The thesis PDF includes figures of the training data, lane detection stages and test runs.
 
 ## System overview
 

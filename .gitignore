@@ -11,4 +11,15 @@ venv/
 # Runtime output of robot/data.py
 DataCollected/
 
+# ---- Large files kept locally but not published (see README "Not included") ----
+# Udacity simulator build + its recorded data
 simulator/
+# Extra road videos (1.mp4 and testroad.mp4 are kept for the demos)
+lane_detection/2.mp4
+lane_detection/vid.mp4
+behavioral_cloning/2.mp4
+# Raw image datasets and their archives
+behavioral_cloning/myData/IMG/
+behavioral_cloning/Data.rar
+robot/collected_data/dataset/
+robot/collected_data/Data.rar

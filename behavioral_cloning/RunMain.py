@@ -9,7 +9,7 @@ import WebcamModule as wM
 steeringSen = 0.70  # Steering Sensitivity
 maxThrottle = 0.22  # Forward Speed %
 #motor = mM.Motor(2, 3, 4, 17, 22, 27) # Pin Numbers
-model = load_model('D:\work\Thesis\SelfDrivingSimulation\model.h5')
+model = load_model('model.h5')
 ######################################
 
 def preProcess(img):
