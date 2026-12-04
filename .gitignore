@@ -10,3 +10,5 @@ venv/
 
 # Runtime output of robot/data.py
 DataCollected/
+
+simulator/
